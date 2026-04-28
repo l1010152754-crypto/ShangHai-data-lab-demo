@@ -1,0 +1,15 @@
+# Node.js 依赖目录，不提交
+node_modules/
+
+# Vite / 前端项目打包产物，不提交
+dist/
+
+# 本地环境变量文件，不提交
+.env
+.env.local
+
+# macOS 系统文件，不提交
+.DS_Store
+
+# 日志文件，不提交
+*.log
