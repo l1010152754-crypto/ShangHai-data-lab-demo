@@ -8,8 +8,7 @@ const navItems = [
   { label: '应用场景', id: 'scenarios' },
   { label: '资源投入', id: 'resources' },
   { label: '安全合规', id: 'security' },
-  { label: '实验室动态', id: 'news' },
-  { label: '合作联系', id: 'contact' },
+  { label: '生态合作与开放共创', id: 'collaboration' },
 ];
 
 // Hero 标签数据：用于首屏关键词展示
@@ -25,7 +24,7 @@ const profileUnits = [
   {
     title: '承建机构',
     name: '中国移动通信集团上海有限公司',
-    desc: '承担实验室环境建设、平台运维与基础保障能力建设。',
+    desc: '负责实验室物理环境建设与运维，制定实验室运行规范，配合管局落实实验室日常管理及运行工作。',
   },
   {
     title: '开发主体',
@@ -36,8 +35,7 @@ const profileUnits = [
 
 // 核心亮点指标：用于首页重点数字展示
 const highlightStats = [
-  { value: '10人+', title: '核心运营团队', desc: '持续支撑实验室日常运营、研发与场景推进。' },
-  { value: '2大', title: '首批标杆场景', desc: '大型活动人流预测与楼园企业地址校验双场景。' },
+  { value: '2大', title: '首批标杆场景', desc: '大型活动人流预测、楼园企业地址校验与运行决策支持双场景。' },
   { value: '11万条', title: '预估数据体量', desc: '按 30 天特征周期沉淀场景结果数据规模。' },
   { value: '4类', title: '安全保障体系', desc: '制度、技术、运行、隐私保护四层协同。' },
 ];
@@ -80,28 +78,27 @@ const capabilityCards = [
 const scenarioCards = [
   {
     title: '大型活动人流趋势分析及预测',
-    desc: '面向临港烟花秀、外滩等重点区域，融合运营商时空群态数据与文旅、气象、应急、水务等公共数据，实现客流规模、来源结构、热力分布和进出趋势预测。',
-    source: '文旅预约、气象预报、应急与水务、运营商活动区域数据',
+    desc: '面向临港烟花秀、外滩、乐高乐园等重点区域，融合运营商时空群态数据与文旅、气象等公共数据，实现客流规模、来源结构、热力分布和进出趋势预测。',
+    source: '行业数据：运营商时空、群态数据\n公共数据：文旅、气象等',
     output: '准实时客流预测、风险预警、交通疏导建议与短信触达策略',
-    users: '临港管委会、区域管理单位、公安、应急、交通管理部门',
+    users: '临港新片区、外滩、乐高乐园等区域管理单位',
   },
   {
-    title: '楼园企业地址校验',
+    title: '楼园企业地址校验与运行决策支持',
     desc: '融合市场监管、商务、统计、人社等公共数据与楼宇驻留、园区人数、OD 出行等运营商数据，识别企业实际经营地址与注册地址一致性。',
-    source: '市场监管、商务、统计、人社、网格走访与楼宇驻留数据',
+    source: '实验室数据：移动网格经理实地走访采集数据、栅格化人数\n公共数据：商务委、监管局等委企业注册数据',
     output: '企业地址数据库、园区经营活跃度画像、监管与运营支撑报告',
-    users: '园区运营单位、市场监管、税务、人社、公交与规划部门',
+    users: '园区运营单位如上海临港新片区数字基建投资发展有限公司',
   },
 ];
 
 // 数据闭环流程：展示从场景到服务的全过程
 const processSteps = [
-  { title: '场景申请', desc: '明确业务目标与协同单位。' },
-  { title: '场景评估', desc: '评估实施可行性与预期价值。' },
-  { title: '数据接入', desc: '按合规流程接入所需数据资源。' },
-  { title: '联合建模', desc: '完成数据加工、特征构建与验证。' },
-  { title: '产品输出', desc: '形成 API / 数据报告 / 数据表。' },
-  { title: '常态服务', desc: '成果登记转化并持续迭代供给。' },
+  { title: '场景申请', desc: '由承建单位组织用数单位等编写场景设计方案，提出场景申请。' },
+  { title: '场景评估', desc: '由牵头单位对场景设计方案进行评估，协调场景开发各相关资源。' },
+  { title: '数据资源接入', desc: '牵头单位组织开发主体将外部数据资源接入实验室测试环境，对数据进行脱敏、清洗和处理，供场景使用。' },
+  { title: '数据产品开发', desc: '实验室组织开发主体在实验室基础设施环境下开展数据产品开发，包括数据加工、联合建模、接口开发与迭代优化等环节。' },
+  { title: '成果转化', desc: '由牵头单位组织开展产品评估与登记，符合要求的成果纳入数字化项目支持或公共数据授权运营体系，实现常态化服务与市场化推广。' },
 ];
 
 // 实验室资源投入：展示物理载体与基础设施投入
@@ -109,7 +106,7 @@ const resourceCards = [
   {
     code: 'R1',
     title: '物理载体投入',
-    summary: '规划两大办公场地，建立红区、黄区、绿区分级空间，形成安全与业务协同布局。',
+    summary: '规划两大办公场地，建立红区、黄区、绿区分级空间，形成安全与业务协同布局，整体面积约200平方米。',
     metrics: ['2 大办公场地', '红区 / 黄区 / 绿区', '工位分区配置'],
     blocks: [
       {
@@ -168,33 +165,8 @@ const securityCards = [
   },
 ];
 
-// 实验室动态数据：官网新闻样式展示
-const newsItems = [
-  {
-    date: '2026-04-18',
-    type: '建设进展',
-    title: '首批双场景建模任务进入联调阶段',
-    summary: '大型活动人流趋势分析与楼园企业地址校验两类模型完成阶段性联调验证。',
-  },
-  {
-    date: '2026-03-26',
-    type: '标准建设',
-    title: '数据服务目录与接口规范完成第一版评审',
-    summary: '围绕服务目录、输出口径与接口字段，形成统一规范并通过内部评审。',
-  },
-  {
-    date: '2026-02-09',
-    type: '生态合作',
-    title: '与多家单位启动场景共创对接机制',
-    summary: '面向城市治理、公共安全与园区运营方向，建立常态化协同沟通机制。',
-  },
-];
-
 // 生态合作方向数据：用于合作方向标签展示
 const collaborationDirections = ['城市治理', '公共安全', '文旅商贸', '园区运营', '交通规划', '行业数据产品孵化'];
-
-// 友情链接占位数据：用于底部链接展示
-const friendLinks = ['上海市通信管理局', '上海市大数据中心', '中国移动通信集团上海有限公司'];
 
 function App() {
   // 顶部导航滚动状态：用于控制透明/毛玻璃效果
@@ -282,10 +254,6 @@ function App() {
               ))}
             </ul>
           </nav>
-
-          <a className="nav-cta" href="#contact" onClick={(event) => handleNavClick(event, 'contact')}>
-            合作咨询
-          </a>
         </div>
       </header>
 
@@ -298,13 +266,12 @@ function App() {
 
           <div className="container hero-layout">
             <div className="hero-content">
-              <p className="hero-kicker">行业级数据创新平台 · 政企协同实验室</p>
+              <p className="hero-kicker">行业级数据创新平台</p>
               <h1>
                 <span className="hero-title-text">上海通信行业数据创新实验室（移动）</span>
               </h1>
-              <h2>面向公共数据授权运营与通信行业数据融合创新的标杆实验室</h2>
               <p className="hero-desc">
-                以通信行业时空数据与群态数据为基础，融合公共服务数据资源，构建安全可信、可复制推广的数据创新应用体系。
+                以通信行业时空数据与群态数据为基础，融合公共数据资源，探索多源数据应用场景。
               </p>
 
               <div className="hero-actions">
@@ -367,7 +334,7 @@ function App() {
           <div className="container">
             <div className="section-head">
               <h2>核心亮点指标</h2>
-              <p>围绕团队能力、场景建设、数据规模与安全保障，展示实验室建设基础与运行能力。</p>
+              <p>围绕场景建设、数据规模与安全保障，展示实验室建设基础与运行能力。</p>
             </div>
             <div className="stats-grid">
               {highlightStats.map((item, index) => (
@@ -414,11 +381,6 @@ function App() {
             <div className="scenario-list">
               {scenarioCards.map((item, index) => (
                 <article className="scenario-item" key={item.title} style={{ '--delay': `${index * 0.06}s` }}>
-                  <div className="scenario-media" aria-label="场景配图预留区域">
-                    <strong>场景配图预留位</strong>
-                    <p>后续可替换为现场照片、数据看板截图或业务示意图</p>
-                  </div>
-
                   <div className="scenario-main">
                     <h3>{item.title}</h3>
                     <p className="scenario-desc">{item.desc}</p>
@@ -449,7 +411,7 @@ function App() {
           <div className="container">
             <div className="section-head">
               <h2>从场景到产品的数据创新闭环</h2>
-              <p>以流程化机制贯通需求提出、数据接入、联合建模、产品交付与常态化服务。</p>
+              <p>以流程化机制贯通需求提出、数据接入、产品开发与成果转化。</p>
             </div>
 
             <div className="process-flow">
@@ -517,45 +479,11 @@ function App() {
                 </article>
               ))}
             </div>
-
-            <div className="security-emphasis">
-              <p>仅使用群体级、汇总级时空与群态数据。</p>
-              <p>栅格级低于 10 人的汇总统计不输出。</p>
-              <p>确保不可识别、不可回溯、不可逆向还原。</p>
-            </div>
-          </div>
-        </section>
-
-        {/* 实验室动态模块 */}
-        <section id="news" className="section section-white" data-reveal>
-          <div className="container">
-            <div className="section-head section-head-row">
-              <div>
-                <h2>实验室动态</h2>
-                <p>持续发布建设进展、标准成果与合作信息，形成面向主管单位与合作伙伴的公开窗口。</p>
-              </div>
-              <button type="button" className="link-btn">
-                查看更多
-              </button>
-            </div>
-
-            <div className="news-grid">
-              {newsItems.map((item, index) => (
-                <article className="news-item" key={item.title} style={{ '--delay': `${index * 0.04}s` }}>
-                  <div className="news-meta">
-                    <time>{item.date}</time>
-                    <span>{item.type}</span>
-                  </div>
-                  <h3>{item.title}</h3>
-                  <p>{item.summary}</p>
-                </article>
-              ))}
-            </div>
           </div>
         </section>
 
         {/* 生态合作模块 */}
-        <section className="section section-tint" data-reveal>
+        <section id="collaboration" className="section section-tint" data-reveal>
           <div className="container co-create-panel">
             <div className="section-head">
               <h2>生态合作与开放共创</h2>
@@ -574,55 +502,6 @@ function App() {
           </div>
         </section>
 
-        {/* 合作联系模块 */}
-        <section id="contact" className="section section-white" data-reveal>
-          <div className="container">
-            <div className="section-head">
-              <h2>合作联系</h2>
-              <p>面向联合创新与成果转化需求，预留品牌标识、联系信息、二维码与友情链接区域。</p>
-            </div>
-
-            <div className="contact-layout">
-              <article className="contact-panel brand-panel">
-                <h3>品牌与联系方式</h3>
-                <div className="logo-placeholder">LOGO 预留位</div>
-                <ul className="contact-list">
-                  <li>
-                    <span>联系人</span>
-                    <em>待补充</em>
-                  </li>
-                  <li>
-                    <span>邮箱</span>
-                    <em>contact@example.com</em>
-                  </li>
-                  <li>
-                    <span>电话</span>
-                    <em>待补充</em>
-                  </li>
-                  <li>
-                    <span>地址</span>
-                    <em>上海市</em>
-                  </li>
-                </ul>
-              </article>
-
-              <article className="contact-panel support-panel">
-                <h3>二维码与友情链接</h3>
-                <div className="qrcode-placeholder">二维码预留位</div>
-                <p className="support-tip">可替换为联系二维码、公众号二维码或实验室宣传二维码。</p>
-
-                <div className="friend-links">
-                  <h4>友情链接（预留）</h4>
-                  <ul>
-                    {friendLinks.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
-            </div>
-          </div>
-        </section>
       </main>
 
       {/* 页脚模块 */}

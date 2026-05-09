@@ -69,12 +69,18 @@ body {
   min-height: 74px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 18px;
+  position: relative;
 }
 
 .brand-link {
   min-width: 190px;
+  flex-shrink: 0;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -118,8 +124,10 @@ body {
 }
 
 .nav-scroller {
-  flex: 1;
+  flex: 0 1 auto;
   min-width: 0;
+  display: flex;
+  justify-content: center;
 }
 
 .nav-list {
@@ -152,29 +160,6 @@ body {
   color: #fff;
   background: linear-gradient(135deg, rgba(28, 86, 179, 0.95), rgba(42, 120, 248, 0.95));
   transform: translateY(-1px);
-}
-
-.nav-cta {
-  flex-shrink: 0;
-  height: 36px;
-  padding: 0 15px;
-  border-radius: 10px;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 13px;
-  font-weight: 700;
-  color: #fff;
-  background: linear-gradient(135deg, #1f59b5, #2b76e5);
-  border: 1px solid rgba(171, 203, 248, 0.34);
-  box-shadow: 0 10px 18px rgba(16, 82, 182, 0.24);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.nav-cta:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 14px 24px rgba(16, 86, 187, 0.3);
 }
 
 /* Hero 区域：首屏主视觉突出标题，同时保留克制的数据科技感 */
@@ -252,13 +237,14 @@ body {
   font-size: 13px;
   letter-spacing: 0.8px;
   color: rgba(218, 231, 253, 0.88);
+  text-transform: none;
 }
 
 .hero-content h1 {
-  margin: 18px 0 0;
-  max-width: 1280px;
-  font-size: clamp(46px, 4.8vw, 78px);
-  line-height: 1.14;
+  margin: 20px 0 0;
+  max-width: 1180px;
+  font-size: clamp(42px, 4.5vw, 72px);
+  line-height: 1.16;
   letter-spacing: 0;
   font-weight: 700;
 }
@@ -268,21 +254,12 @@ body {
   white-space: nowrap;
 }
 
-.hero-content h2 {
-  margin: 18px 0 0;
-  font-size: clamp(17px, 1.65vw, 21px);
-  line-height: 1.65;
-  font-weight: 520;
-  color: rgba(227, 238, 255, 0.92);
-  max-width: 920px;
-}
-
 .hero-desc {
-  margin: 16px 0 0;
-  font-size: 15px;
-  line-height: 1.88;
+  margin: 24px 0 0;
+  font-size: 16px;
+  line-height: 1.9;
   color: rgba(214, 229, 251, 0.86);
-  max-width: 960px;
+  max-width: 760px;
 }
 
 .hero-actions {
@@ -391,13 +368,6 @@ body {
   color: #ecf3ff;
 }
 
-.section-head-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 16px;
-}
-
 /* 滚动进入动画：模块进入视口后轻微上移淡入 */
 [data-reveal] {
   opacity: 0;
@@ -418,9 +388,7 @@ body {
 [data-reveal] .process-step,
 [data-reveal] .resource-item,
 [data-reveal] .security-item,
-[data-reveal] .news-item,
-[data-reveal] .direction-item,
-[data-reveal] .contact-panel {
+[data-reveal] .direction-item {
   opacity: 0;
   transform: translateY(20px);
 }
@@ -432,9 +400,7 @@ body {
 [data-reveal].is-visible .process-step,
 [data-reveal].is-visible .resource-item,
 [data-reveal].is-visible .security-item,
-[data-reveal].is-visible .news-item,
-[data-reveal].is-visible .direction-item,
-[data-reveal].is-visible .contact-panel {
+[data-reveal].is-visible .direction-item {
   animation: itemRise 0.55s ease forwards;
   animation-delay: var(--delay, 0s);
 }
@@ -508,7 +474,7 @@ body {
 .stats-grid {
   margin-top: 30px;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -602,8 +568,6 @@ body {
   border: 1px solid #d3def1;
   background: #fff;
   overflow: hidden;
-  display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
   transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
 }
 
@@ -613,30 +577,8 @@ body {
   box-shadow: var(--shadow-hover);
 }
 
-.scenario-media {
-  padding: 28px;
-  min-height: 240px;
-  display: grid;
-  place-content: center;
-  text-align: center;
-  background:
-    linear-gradient(145deg, rgba(25, 77, 164, 0.92), rgba(42, 122, 228, 0.86)),
-    #184f9e;
-  color: #fff;
-}
-
-.scenario-media strong {
-  font-size: 22px;
-}
-
-.scenario-media p {
-  margin: 10px 0 0;
-  color: rgba(229, 240, 255, 0.92);
-  line-height: 1.75;
-}
-
 .scenario-main {
-  padding: 26px;
+  padding: 30px;
 }
 
 .scenario-main h3 {
@@ -675,13 +617,14 @@ body {
   margin: 6px 0 0;
   color: #4d6488;
   line-height: 1.72;
+  white-space: pre-line;
 }
 
 /* 数据创新闭环流程模块 */
 .process-flow {
   margin-top: 32px;
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -867,99 +810,6 @@ body {
   line-height: 1.75;
 }
 
-.security-emphasis {
-  margin-top: 18px;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.security-emphasis p {
-  margin: 0;
-  border-radius: 10px;
-  border: 1px solid rgba(180, 206, 246, 0.45);
-  background: rgba(255, 255, 255, 0.1);
-  color: #ebf4ff;
-  padding: 12px;
-  line-height: 1.7;
-}
-
-/* 实验室动态模块 */
-.link-btn {
-  border: 1px solid #bdd1f0;
-  background: #fff;
-  color: #1f5ab4;
-  border-radius: 10px;
-  height: 40px;
-  padding: 0 14px;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-}
-
-.link-btn:hover {
-  transform: translateY(-1px);
-  border-color: #91b5ef;
-  box-shadow: 0 10px 20px rgba(17, 73, 161, 0.14);
-}
-
-.news-grid {
-  margin-top: 24px;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.news-item {
-  border-radius: 14px;
-  border: 1px solid #d4e0f3;
-  background: #fff;
-  padding: 20px;
-  transition: transform 0.26s ease, border-color 0.26s ease, box-shadow 0.26s ease;
-}
-
-.news-item:hover {
-  transform: translateY(-4px);
-  border-color: #98bcf2;
-  box-shadow: var(--shadow-soft);
-}
-
-.news-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-}
-
-.news-meta time {
-  color: #456389;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.news-meta span {
-  padding: 4px 8px;
-  border-radius: 999px;
-  border: 1px solid #c7dbfa;
-  background: #edf4ff;
-  color: #1f5fbf;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.news-item h3 {
-  margin: 12px 0 0;
-  font-size: 21px;
-  line-height: 1.4;
-}
-
-.news-item p {
-  margin: 10px 0 0;
-  color: var(--text-sub);
-  line-height: 1.8;
-}
-
 /* 生态合作模块 */
 .co-create-panel {
   border-radius: 18px;
@@ -993,98 +843,6 @@ body {
   transform: translateY(-3px);
   border-color: #96baf1;
   box-shadow: 0 12px 22px rgba(17, 85, 182, 0.14);
-}
-
-/* 合作联系模块 */
-.contact-layout {
-  margin-top: 28px;
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 18px;
-}
-
-.contact-panel {
-  border-radius: 16px;
-  border: 1px solid #d5e1f2;
-  background: #fff;
-  padding: 24px;
-  box-shadow: var(--shadow-soft);
-  transition: transform 0.26s ease, border-color 0.26s ease, box-shadow 0.26s ease;
-}
-
-.contact-panel:hover {
-  transform: translateY(-4px);
-  border-color: #9dbff2;
-  box-shadow: var(--shadow-hover);
-}
-
-.contact-panel h3 {
-  margin: 0;
-  font-size: 24px;
-}
-
-.logo-placeholder,
-.qrcode-placeholder {
-  margin-top: 14px;
-  border-radius: 12px;
-  border: 1px dashed #9dbbe7;
-  background: #f6faff;
-  min-height: 122px;
-  display: grid;
-  place-content: center;
-  color: #1d5eb9;
-  font-weight: 700;
-}
-
-.contact-list {
-  margin: 16px 0 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 10px;
-}
-
-.contact-list li {
-  border: 1px solid #d8e4f5;
-  border-radius: 10px;
-  background: #f9fbff;
-  padding: 10px 12px;
-  display: grid;
-  grid-template-columns: 76px 1fr;
-  align-items: center;
-}
-
-.contact-list span {
-  color: #275fb7;
-  font-weight: 700;
-}
-
-.contact-list em {
-  font-style: normal;
-  color: #4c6486;
-}
-
-.support-tip {
-  margin: 12px 0 0;
-  color: var(--text-sub);
-  line-height: 1.75;
-}
-
-.friend-links {
-  margin-top: 18px;
-}
-
-.friend-links h4 {
-  margin: 0;
-  font-size: 17px;
-  color: #1f4f99;
-}
-
-.friend-links ul {
-  margin: 12px 0 0;
-  padding-left: 20px;
-  color: #506887;
-  line-height: 1.9;
 }
 
 /* 页脚模块 */
@@ -1156,17 +914,8 @@ body {
 
   .stats-grid,
   .capability-grid,
-  .security-grid,
-  .news-grid {
+  .security-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .scenario-item {
-    grid-template-columns: 1fr;
-  }
-
-  .scenario-media {
-    min-height: 190px;
   }
 
   .scenario-facts {
@@ -1197,18 +946,8 @@ body {
   }
 
   .resource-grid,
-  .contact-layout,
   .footer-inner {
     grid-template-columns: 1fr;
-  }
-
-  .security-emphasis {
-    grid-template-columns: 1fr;
-  }
-
-  .section-head-row {
-    flex-direction: column;
-    align-items: flex-start;
   }
 }
 
@@ -1220,7 +959,8 @@ body {
 
   .nav-inner {
     min-height: 68px;
-    gap: 10px;
+    gap: 12px;
+    justify-content: flex-start;
   }
 
   .brand-text em {
@@ -1230,6 +970,8 @@ body {
   .brand-link {
     min-width: auto;
     gap: 8px;
+    position: static;
+    transform: none;
   }
 
   .brand-mark {
@@ -1243,8 +985,10 @@ body {
   }
 
   .nav-scroller {
+    flex: 1;
     overflow-x: auto;
     scrollbar-width: none;
+    display: block;
   }
 
   .nav-scroller::-webkit-scrollbar {
@@ -1264,10 +1008,6 @@ body {
     white-space: nowrap;
   }
 
-  .nav-cta {
-    display: none;
-  }
-
   .hero-section {
     min-height: 100vh;
     min-height: 100svh;
@@ -1281,10 +1021,6 @@ body {
 
   .hero-title-text {
     white-space: normal;
-  }
-
-  .hero-content h2 {
-    font-size: 16px;
   }
 
   .hero-desc {
@@ -1308,7 +1044,6 @@ body {
 
   .stats-grid,
   .capability-grid,
-  .news-grid,
   .direction-grid,
   .resource-grid {
     grid-template-columns: 1fr;
